@@ -278,6 +278,11 @@ static int msm_init(struct driver *drv)
 	drv_modify_combination(drv, DRM_FORMAT_YVU420, &LINEAR_METADATA,
 			       BO_USE_CAMERA_READ | BO_USE_CAMERA_WRITE);
 
+	/* R16 format is used for Android's HAL_PIXEL_FORMAT_RAW16 and Y16. */
+	drv_add_combination(drv, DRM_FORMAT_R16, &LINEAR_METADATA,
+			    BO_USE_CAMERA_READ | BO_USE_CAMERA_WRITE | BO_USE_SW_MASK |
+				BO_USE_LINEAR | BO_USE_GPU_DATA_BUFFER);
+
 	/* Android CTS tests require this. */
 	drv_add_combination(drv, DRM_FORMAT_BGR888, &LINEAR_METADATA, BO_USE_SW_MASK);
 
